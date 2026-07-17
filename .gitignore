@@ -1,0 +1,4 @@
+/vendor/
+/data/chat.sqlite
+!data/.gitkeep
+/.env

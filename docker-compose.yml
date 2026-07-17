@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persist the SQLite database between container restarts
+      - chat-data:/app/data
+    environment:
+      APP_ENV: production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(json_decode(file_get_contents('http://localhost:8080/health'),true)['status']==='ok'?0:1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  chat-data:
